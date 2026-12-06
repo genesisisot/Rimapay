@@ -1014,5 +1014,8 @@
   "sessionExpiringTitle": "Kana nan har yanzu?",
   "sessionExpiringBody": "Don tsaronka, za a fitar da kai cikin daƙiƙa {seconds}.",
   "staySignedIn": "Ci gaba da kasancewa",
-  "sessionExpired": "An fitar da kai bayan minti 5 ba tare da amfani ba."
+  "sessionExpired": "An fitar da kai bayan minti 5 ba tare da amfani ba.",
+  "occupation": "Sana'a",
+  "whatWouldYouLikeToUpdate": "Me kake so ka sabunta?",
+  "identityDetailsLocked": "Sunanka, lambar wayarka da imel ɗinka sun fito ne daga BVN/NIN ɗinka. Tuntuɓi tallafi don canza su."
 }

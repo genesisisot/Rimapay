@@ -3363,4 +3363,14 @@ class AppL10nEn extends AppL10n {
   @override
   String get sessionExpired =>
       'You were signed out after 5 minutes of inactivity.';
+
+  @override
+  String get occupation => 'Occupation';
+
+  @override
+  String get whatWouldYouLikeToUpdate => 'What would you like to update?';
+
+  @override
+  String get identityDetailsLocked =>
+      'Your name, phone number and email come from your BVN/NIN. Contact support to change them.';
 }

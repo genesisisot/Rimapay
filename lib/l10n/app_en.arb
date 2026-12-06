@@ -1619,5 +1619,8 @@
   "sessionExpiringBody": "For your security, you'll be signed out in {seconds} seconds.",
   "@sessionExpiringBody": {"placeholders": {"seconds": {"type": "int"}}},
   "staySignedIn": "Stay signed in",
-  "sessionExpired": "You were signed out after 5 minutes of inactivity."
+  "sessionExpired": "You were signed out after 5 minutes of inactivity.",
+  "occupation": "Occupation",
+  "whatWouldYouLikeToUpdate": "What would you like to update?",
+  "identityDetailsLocked": "Your name, phone number and email come from your BVN/NIN. Contact support to change them."
 }

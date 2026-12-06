@@ -3369,4 +3369,14 @@ class AppL10nHa extends AppL10n {
   @override
   String get sessionExpired =>
       'An fitar da kai bayan minti 5 ba tare da amfani ba.';
+
+  @override
+  String get occupation => 'Sana\'a';
+
+  @override
+  String get whatWouldYouLikeToUpdate => 'Me kake so ka sabunta?';
+
+  @override
+  String get identityDetailsLocked =>
+      'Sunanka, lambar wayarka da imel ɗinka sun fito ne daga BVN/NIN ɗinka. Tuntuɓi tallafi don canza su.';
 }

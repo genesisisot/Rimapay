@@ -21,6 +21,13 @@ class _PepDeclarationScreenState extends ConsumerState<PepDeclarationScreen> {
   bool? _isPep;
   bool _saving = false;
 
+  @override
+  void initState() {
+    super.initState();
+    // Editing from Profile: start from the saved declaration.
+    _isPep = ref.read(profileProvider).completion?.isPepDeclared;
+  }
+
   Future<void> _saveAndShowSuccess() async {
     if (_isPep == null) {
       ScaffoldMessenger.of(context).showSnackBar(

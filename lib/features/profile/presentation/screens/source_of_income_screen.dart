@@ -23,6 +23,17 @@ class _SourceOfIncomeScreenState extends ConsumerState<SourceOfIncomeScreen> {
   String? _annualIncome;
   bool _saving = false;
 
+  @override
+  void initState() {
+    super.initState();
+    // Editing from Profile: start from the saved answers the pickers offer.
+    final saved = ref.read(profileProvider).completion;
+    if (saved != null) {
+      if (_occupations.contains(saved.occupation)) _occupation = saved.occupation;
+      if (_incomes.contains(saved.annualIncome)) _annualIncome = saved.annualIncome;
+    }
+  }
+
   final List<String> _occupations = [
     'Farmer',
     'Business man/woman',

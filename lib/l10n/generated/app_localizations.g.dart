@@ -6183,6 +6183,24 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'You were signed out after 5 minutes of inactivity.'**
   String get sessionExpired;
+
+  /// No description provided for @occupation.
+  ///
+  /// In en, this message translates to:
+  /// **'Occupation'**
+  String get occupation;
+
+  /// No description provided for @whatWouldYouLikeToUpdate.
+  ///
+  /// In en, this message translates to:
+  /// **'What would you like to update?'**
+  String get whatWouldYouLikeToUpdate;
+
+  /// No description provided for @identityDetailsLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name, phone number and email come from your BVN/NIN. Contact support to change them.'**
+  String get identityDetailsLocked;
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {

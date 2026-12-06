@@ -385,6 +385,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen>
             label: context.l10n.dateOfBirth2,
             value: _data['dateOfBirth']!.isNotEmpty ? _data['dateOfBirth']! : 'Not set',
           ),
+          ..._buildSavedDetailCards(),
           const SizedBox(height: 20),
 
           // Edit / Save-Cancel buttons
@@ -675,16 +676,122 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen>
     final path = pathMap[step];
     if (path == null) return;
 
+    bool allCompleted() {
+      final s = ref.read(profileProvider);
+      return s.addressCompleted && s.pepCompleted && s.sourceOfIncomeCompleted;
+    }
+
+    // Editing an already complete profile shouldn't celebrate again.
+    final wasCompleted = allCompleted();
     await context.push<bool>(path);
     if (!mounted) return;
 
-    final profileState = ref.read(profileProvider);
-    final allCompleted = profileState.addressCompleted &&
-        profileState.pepCompleted &&
-        profileState.sourceOfIncomeCompleted;
-    if (allCompleted) {
+    if (!wasCompleted && allCompleted()) {
       _showProfileCompleteSuccess(context);
     }
+  }
+
+  /// Read-only cards for the saved address and occupation, once provided.
+  List<Widget> _buildSavedDetailCards() {
+    final saved = ref.watch(profileProvider).completion;
+    if (saved == null) return const [];
+    final address = [saved.houseNumber, saved.addressLine, saved.lga, saved.state]
+        .where((p) => p != null && p.trim().isNotEmpty)
+        .join(', ');
+    final occupation = saved.occupation?.trim() ?? '';
+    return [
+      if (address.isNotEmpty) ...[
+        const SizedBox(height: 10),
+        _buildInfoCard(
+          icon: Icons.home_outlined,
+          iconColor: const Color(0xFF166C46),
+          bgColor: context.adapt(const Color(0xFFF2F7F3), const Color(0xFF0B2417)),
+          label: context.l10n.residentialAddress,
+          value: address,
+        ),
+      ],
+      if (occupation.isNotEmpty) ...[
+        const SizedBox(height: 10),
+        _buildInfoCard(
+          icon: Icons.work_outline,
+          iconColor: const Color(0xFFF59E0B),
+          bgColor: context.adapt(const Color(0xFFFFFBEB), const Color(0xFF2A1F0B)),
+          label: context.l10n.occupation,
+          value: occupation,
+          subtitle: saved.annualIncome,
+        ),
+      ],
+    ];
+  }
+
+  void _showEditOptions(BuildContext context) {
+    Widget option(IconData icon, String title, String step) => ListTile(
+          contentPadding: EdgeInsets.zero,
+          leading: Icon(icon, color: const Color(0xFF16A34A)),
+          title: Text(title,
+              style: TextStyle(
+                  fontSize: 15,
+                  fontWeight: FontWeight.w600,
+                  color: Theme.of(context).colorScheme.onSurface)),
+          trailing: Icon(Icons.chevron_right,
+              color: Theme.of(context).colorScheme.onSurface.withOpacity(0.4)),
+          onTap: () {
+            Navigator.pop(context);
+            _navigateToProfileStep(this.context, step);
+          },
+        );
+
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: Colors.transparent,
+      builder: (_) => Container(
+        decoration: BoxDecoration(
+          color: Theme.of(context).cardColor,
+          borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+        ),
+        padding: const EdgeInsets.fromLTRB(24, 12, 24, 28),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Center(
+              child: Container(
+                width: 40,
+                height: 4,
+                margin: const EdgeInsets.only(bottom: 20),
+                decoration: BoxDecoration(
+                  color: Theme.of(context).dividerColor,
+                  borderRadius: BorderRadius.circular(999),
+                ),
+              ),
+            ),
+            Text(context.l10n.whatWouldYouLikeToUpdate,
+              style: TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.w800,
+                color: Theme.of(context).colorScheme.onSurface,
+                fontFamily: 'Effra',
+              ),
+            ),
+            const SizedBox(height: 8),
+            option(Icons.home_outlined, context.l10n.residentialAddress,
+                'residentialAddress'),
+            option(Icons.verified_outlined, context.l10n.pepDeclaration,
+                'pepDeclaration'),
+            option(Icons.work_outline, context.l10n.sourceOfIncome,
+                'sourceOfIncome'),
+            const SizedBox(height: 8),
+            Text(context.l10n.identityDetailsLocked,
+              style: TextStyle(
+                fontSize: 12,
+                height: 1.4,
+                color: Theme.of(context).colorScheme.onSurface.withOpacity(0.5),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 
   void _showProfileCompleteSuccess(BuildContext context) {
@@ -950,21 +1057,13 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen>
         width: double.infinity,
         height: 50,
         child: OutlinedButton.icon(
-          // No profile-update endpoint exists yet, so Save could only pretend
-          // (UAT: "Profile edit not working"). Restore
-          // `() => setState(() => _isEditing = true)` once the API is available.
-          onPressed: null,
+          // The API can only update address, PEP and source of income
+          // (`profile/completion/*`); name, phone and email come from BVN/NIN.
+          onPressed: () => _showEditOptions(context),
           icon: const Icon(Icons.edit_outlined, size: 17),
-          label: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(context.l10n.editProfile,
-                style: TextStyle(
-                    fontSize: 14, fontWeight: FontWeight.w600, fontFamily: 'Effra'),
-              ),
-              const SizedBox(width: 8),
-              const ComingSoonPill(),
-            ],
+          label: Text(context.l10n.editProfile,
+            style: TextStyle(
+                fontSize: 14, fontWeight: FontWeight.w600, fontFamily: 'Effra'),
           ),
           style: OutlinedButton.styleFrom(
             foregroundColor: Theme.of(context).colorScheme.onSurface.withOpacity(0.8),
