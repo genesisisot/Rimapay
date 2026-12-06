@@ -110,6 +110,12 @@ class AppL10nEn extends AppL10n {
       'By continuing, you agree to our Terms of Service and Privacy Policy';
 
   @override
+  String get termsOfService => 'Terms of Service';
+
+  @override
+  String get privacyPolicy => 'Privacy Policy';
+
+  @override
   String get aidAndDonations => 'Aid & donations';
 
   @override
@@ -1823,7 +1829,7 @@ class AppL10nEn extends AppL10n {
 
   @override
   String get questionsContactSupportRimapayCom =>
-      'Questions? Contact support@rimapay.com';
+      'Questions? Contact support@rimamfb.ng';
 
   @override
   String get quickAccessFutureTransfers => 'Quick access for future transfers';

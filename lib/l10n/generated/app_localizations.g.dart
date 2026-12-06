@@ -271,6 +271,18 @@ abstract class AppL10n {
   /// **'By continuing, you agree to our Terms of Service and Privacy Policy'**
   String get agreeToTerms;
 
+  /// No description provided for @termsOfService.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of Service'**
+  String get termsOfService;
+
+  /// No description provided for @privacyPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy Policy'**
+  String get privacyPolicy;
+
   /// No description provided for @aidAndDonations.
   ///
   /// In en, this message translates to:
@@ -3430,7 +3442,7 @@ abstract class AppL10n {
   /// No description provided for @questionsContactSupportRimapayCom.
   ///
   /// In en, this message translates to:
-  /// **'Questions? Contact support@rimapay.com'**
+  /// **'Questions? Contact support@rimamfb.ng'**
   String get questionsContactSupportRimapayCom;
 
   /// No description provided for @quickAccessFutureTransfers.

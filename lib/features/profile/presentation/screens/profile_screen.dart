@@ -1852,7 +1852,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen>
                     child: ElevatedButton(
                       onPressed: () async {
                         Navigator.pop(context);
-                        final res = await AuthProvider().deleteAccount();
+                        final res = await context.read<AuthProvider>().deleteAccount();
                         if (res.isSuccess && context.mounted) {
                           context.go('/welcome');
                         } else if (context.mounted) {

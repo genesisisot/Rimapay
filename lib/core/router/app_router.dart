@@ -1,5 +1,9 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:rimapay/core/config/features.dart';
+import 'package:provider/provider.dart';
+import 'package:rimapay/core/providers/auth_provider.dart';
 import 'package:rimapay/features/BusinessScreens/BusinessHome.dart';
 import 'package:rimapay/features/internet/presentation/screens/internet_services_screen.dart';
 import 'package:rimapay/features/fixed_deposit/presentation/screens/fixed_deposit_screen.dart';
@@ -65,10 +69,29 @@ Page<void> _fadePage(GoRouterState state, Widget child) {
   );
 }
 
+/// Routes reachable without a signed-in user.
+const publicRoutes = <String>{
+  '/splash',
+  '/welcome',
+  '/auth',
+  '/personal-account',
+  '/business-account',
+  '/forgot-password',
+};
+
+/// Returns where to send a signed-out user, or null to allow [path].
+String? authRedirect({required String path, required bool isSignedIn}) {
+  if (!kShowUnfinishedFeatures && unfinishedRoutes.contains(path)) {
+    return isSignedIn ? '/home' : '/auth?mode=login';
+  }
+  if (isSignedIn || publicRoutes.contains(path)) return null;
+  return '/auth?mode=login';
+}
+
 class AppRouter {
   static final GoRouter router = GoRouter(
     initialLocation: '/splash',
-    debugLogDiagnostics: true,
+    debugLogDiagnostics: kDebugMode,
     routes: [
       // Splash & Welcome Flow
       GoRoute(
@@ -384,6 +407,8 @@ class AppRouter {
       GoRoute(
         path: '/receipt',
         name: 'receipt',
+        // Opened by URL/deep link there is no receipt to show: go home.
+        redirect: (context, state) => state.extra is ReceiptData ? null : '/home',
         pageBuilder: (context, state) {
           final receiptData = state.extra as ReceiptData;
           return _fadePage(state, ReceiptScreen(receiptData: receiptData));
@@ -421,12 +446,12 @@ class AppRouter {
       ),
     ),
 
-    // Redirect logic
-    redirect: (context, state) {
-      // Add authentication logic here
-      // For now, allow all navigation
-      return null;
-    },
+    // Auth guard: everything except the sign-in/sign-up screens needs a
+    // signed-in user (also covers deep links and typed web URLs).
+    redirect: (context, state) => authRedirect(
+      path: state.matchedLocation,
+      isSignedIn: context.read<AuthProvider>().isAuthenticated,
+    ),
   );
 }
 

@@ -111,6 +111,12 @@ class AppL10nHa extends AppL10n {
       'Ta hanyar ci gaba, ka amince da Sharuɗɗan Sabis da Manufar Sirri';
 
   @override
+  String get termsOfService => 'Sharuɗɗan Sabis';
+
+  @override
+  String get privacyPolicy => 'Manufar Sirri';
+
+  @override
   String get aidAndDonations => 'Tallafi da gudummawa';
 
   @override
@@ -1829,7 +1835,7 @@ class AppL10nHa extends AppL10n {
 
   @override
   String get questionsContactSupportRimapayCom =>
-      'Tambayoyi? A tuntuɓi support@rimapay.com';
+      'Tambayoyi? A tuntuɓi support@rimamfb.ng';
 
   @override
   String get quickAccessFutureTransfers => 'Samun sauƙi don canja wurin gaba';

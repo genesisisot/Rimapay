@@ -20,6 +20,7 @@ import '../../../core/localization/l10n.dart';
 import '../../../core/localization/tier_labels.dart';
 import '../../../core/theme/app_theme_colors.dart';
 
+import 'package:rimapay/core/config/app_links.dart';
 /// Brand green — same value as AppColors.primary500.
 const Color brandGreen = Color(0xFF166C46);
 const Color darkGreen = Color(0xFF0E5C37);
@@ -224,6 +225,15 @@ void _showCustomerCare(BuildContext context) {
 }
 
 Widget _careRow(BuildContext context, IconData icon, String title,
+    String detail, Color color) {
+  final uri = AppLinks.forSupportDetail(detail);
+  return GestureDetector(
+    onTap: uri == null ? null : () => AppLinks.open(uri),
+    child: _careRowBody(context, icon, title, detail, color),
+  );
+}
+
+Widget _careRowBody(BuildContext context, IconData icon, String title,
     String detail, Color color) {
   return Container(
     padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),

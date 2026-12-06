@@ -70,6 +70,8 @@
     }
   },
   "agreeToTerms": "By continuing, you agree to our Terms of Service and Privacy Policy",
+  "termsOfService": "Terms of Service",
+  "privacyPolicy": "Privacy Policy",
   "aidAndDonations": "Aid & donations",
   "airtime": "Airtime",
   "airtimeAndDataBundles": "Airtime & data bundles",
@@ -929,7 +931,7 @@
       }
     }
   },
-  "questionsContactSupportRimapayCom": "Questions? Contact support@rimapay.com",
+  "questionsContactSupportRimapayCom": "Questions? Contact support@rimamfb.ng",
   "quickAccessFutureTransfers": "Quick access for future transfers",
   "quickActions": "Quick Actions",
   "quickApprovalProcess": "Quick approval process",

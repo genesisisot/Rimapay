@@ -18,6 +18,7 @@ import '../../../auth/data/auth_dtos.dart';
 
 import '../../../../core/localization/l10n.dart';
 import '../../../../shared/widgets/bill_screen_widgets.dart';
+import 'package:rimapay/core/config/app_links.dart';
 enum SettingsModal {
   changePassword,
   changePin,
@@ -1290,6 +1291,14 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen>
   }
 
   Widget _careOption(IconData icon, String title, String detail, Color color) {
+    final uri = AppLinks.forSupportDetail(detail);
+    return GestureDetector(
+      onTap: uri == null ? null : () => AppLinks.open(uri),
+      child: _careOptionBody(icon, title, detail, color),
+    );
+  }
+
+  Widget _careOptionBody(IconData icon, String title, String detail, Color color) {
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(

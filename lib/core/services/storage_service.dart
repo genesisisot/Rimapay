@@ -185,6 +185,12 @@ class StorageService {
     return _readToken(_refreshTokenKey);
   }
 
+  static Future<void> clearAccessToken() async {
+    await initialize();
+    await prefs.remove(_accessTokenKey);
+    if (tokensInSecureStore) await SecureStore.deleteSecret(_accessTokenKey);
+  }
+
   static Future<void> clearTokens() async {
     await initialize();
     await prefs.remove(_accessTokenKey);

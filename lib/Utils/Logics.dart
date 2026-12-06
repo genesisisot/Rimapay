@@ -1,6 +1,4 @@
 import 'package:geolocator/geolocator.dart';
-import 'package:rimapay/Services/SessionServices/SessionProvider.dart';
-import 'package:rimapay/main.dart';
 
 String addLeadingZero(String input) {
   if (input.startsWith('0') && input.length > 1) {
@@ -38,9 +36,4 @@ Future<Map<String, double>> getCurrentLocation() async {
     'lat': position.latitude,
     'lng': position.longitude,
   };
-}
-
-String? getSessionId() {
-  final sessionId = RimaPayApp.globalRef.watch(sessionProvider);
-  return sessionId;
 }
