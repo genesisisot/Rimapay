@@ -58,7 +58,14 @@ dart run build_runner build --delete-conflicting-outputs
 
 - Workflow: `.github/workflows/build.yml`
 - Flutter: 3.41.2, Java: 17
-- Trigger: push to main, manual dispatch
+- Branches: `dev` (integration; CI tests + staging build), `prod` (release;
+  CI tests + signed, obfuscated production AAB artifact), `main` (CI tests +
+  production compile check). Work lands on `dev`, then is merged to `prod`.
+- Signing: `android/key.properties` locally (never committed), or CI secrets
+  `RIMA_UPLOAD_KEYSTORE_BASE64`, `RIMA_UPLOAD_STORE_PASSWORD`,
+  `RIMA_UPLOAD_KEY_ALIAS`, `RIMA_UPLOAD_KEY_PASSWORD`. Google Places key:
+  `--dart-define=GOOGLE_API_KEY=...` (secret `RIMAPAY_GOOGLE_API_KEY`).
+- Play package name: `ng.rimabank.rimamfb` (staging `.stag`). Never change it.
 
 ## Project Structure
 
