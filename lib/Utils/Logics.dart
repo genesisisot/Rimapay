@@ -30,7 +30,7 @@ Future<Map<String, double>> getCurrentLocation() async {
     return Future.error('Location permissions are permanently denied, we cannot request permissions.');
   }
 
-  Position position = await Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.high);
+  Position position = await Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.medium);
 
   return {
     'lat': position.latitude,

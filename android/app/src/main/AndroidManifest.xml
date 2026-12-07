@@ -1,4 +1,5 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
     
     <!-- Internet permissions -->
     <uses-permission android:name="android.permission.INTERNET" />
@@ -10,8 +11,9 @@
     <!-- Camera (face check / KYC selfie) -->
     <uses-permission android:name="android.permission.CAMERA" />
     
-    <!-- Location permissions for enhanced security -->
-    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <!-- Approximate location only: used once to pre-fill the residential
+         address at sign-up. Precise location is removed even if a plugin adds it. -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" tools:node="remove" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     
     <!-- Vibration for haptic feedback -->

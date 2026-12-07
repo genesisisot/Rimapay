@@ -4078,7 +4078,7 @@ class _PersonalAccountFlowState extends ConsumerState<PersonalAccountFlow>
       return null;
     }
     return await Geolocator.getCurrentPosition(
-        desiredAccuracy: LocationAccuracy.high);
+        desiredAccuracy: LocationAccuracy.medium);
   }
 
   Future<void> _onLocateMePressed() async {
