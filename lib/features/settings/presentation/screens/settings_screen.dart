@@ -1254,13 +1254,13 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen>
                 style: TextStyle(fontSize: 14, color: Theme.of(context).colorScheme.onSurface.withOpacity(0.6))),
             const SizedBox(height: 24),
             _careOption(Icons.phone_outlined, 'Call Us',
-                '0800-RIMAPAY (0800-7462729)', const Color(0xFF166C46)),
+                '+234 916 140 4758', const Color(0xFF166C46)),
             const SizedBox(height: 12),
             _careOption(Icons.chat_bubble_outline, 'WhatsApp',
-                '+234 800 746 2729', const Color(0xFF25D366)),
+                '+234 916 140 4758', const Color(0xFF25D366)),
             const SizedBox(height: 12),
             _careOption(Icons.mail_outline, 'Email',
-                'support@rimamfb.ng', const Color(0xFF3B82F6)),
+                'support@rimabank.ng', const Color(0xFF3B82F6)),
             const SizedBox(height: 12),
             Container(
               padding: const EdgeInsets.all(14),
@@ -1291,7 +1291,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen>
   }
 
   Widget _careOption(IconData icon, String title, String detail, Color color) {
-    final uri = AppLinks.forSupportDetail(detail);
+    final uri = AppLinks.forSupport(title, detail);
     return GestureDetector(
       onTap: uri == null ? null : () => AppLinks.open(uri),
       child: _careOptionBody(icon, title, detail, color),

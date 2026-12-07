@@ -3442,7 +3442,7 @@ abstract class AppL10n {
   /// No description provided for @questionsContactSupportRimapayCom.
   ///
   /// In en, this message translates to:
-  /// **'Questions? Contact support@rimamfb.ng'**
+  /// **'Questions? Contact support@rimabank.ng'**
   String get questionsContactSupportRimapayCom;
 
   /// No description provided for @quickAccessFutureTransfers.

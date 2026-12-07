@@ -1835,7 +1835,7 @@ class AppL10nHa extends AppL10n {
 
   @override
   String get questionsContactSupportRimapayCom =>
-      'Tambayoyi? A tuntuɓi support@rimamfb.ng';
+      'Tambayoyi? A tuntuɓi support@rimabank.ng';
 
   @override
   String get quickAccessFutureTransfers => 'Samun sauƙi don canja wurin gaba';

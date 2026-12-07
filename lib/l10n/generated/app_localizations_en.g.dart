@@ -1829,7 +1829,7 @@ class AppL10nEn extends AppL10n {
 
   @override
   String get questionsContactSupportRimapayCom =>
-      'Questions? Contact support@rimamfb.ng';
+      'Questions? Contact support@rimabank.ng';
 
   @override
   String get quickAccessFutureTransfers => 'Quick access for future transfers';

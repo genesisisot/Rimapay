@@ -22,12 +22,12 @@ void main() {
     });
   });
 
-  group('AppLinks.forSupportDetail', () {
-    test('maps support details to the right links', () {
-      expect(AppLinks.forSupportDetail('support@rimamfb.ng'), AppLinks.supportMail);
-      expect(AppLinks.forSupportDetail('+234 800 746 2729'), AppLinks.supportWhatsApp);
-      expect(AppLinks.forSupportDetail('0800-RIMAPAY (0800-7462729)'), AppLinks.supportPhone);
-      expect(AppLinks.forSupportDetail('Mon-Fri'), isNull);
+  group('AppLinks.forSupport', () {
+    test('maps support rows to the right links', () {
+      expect(AppLinks.forSupport('Email', 'support@rimabank.ng'), AppLinks.supportMail);
+      expect(AppLinks.forSupport('WhatsApp', '+234 916 140 4758'), AppLinks.supportWhatsApp);
+      expect(AppLinks.forSupport('Call Us', '+234 916 140 4758'), AppLinks.supportPhone);
+      expect(AppLinks.forSupport('Hours', 'Mon-Fri'), isNull);
     });
 
     test('policy pages are https', () {

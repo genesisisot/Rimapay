@@ -10,16 +10,17 @@ class AppLinks {
   static final Uri terms = Uri.parse('$_site/terms');
   static final Uri deleteAccount = Uri.parse('$_site/delete-account');
 
-  static const String supportEmail = 'support@rimamfb.ng';
-  static final Uri supportPhone = Uri.parse('tel:08007462729');
-  static final Uri supportWhatsApp = Uri.parse('https://wa.me/2348007462729');
+  static const String supportEmail = 'support@rimabank.ng';
+  static final Uri supportPhone = Uri.parse('tel:+2349161404758');
+  static final Uri supportWhatsApp = Uri.parse('https://wa.me/2349161404758');
   static final Uri supportMail = Uri.parse('mailto:$supportEmail');
 
-  /// Maps a support detail as shown on screen to the link that opens it.
-  static Uri? forSupportDetail(String detail) {
+  /// Maps a support row (title as shown, e.g. "WhatsApp", and its detail)
+  /// to the link that opens it.
+  static Uri? forSupport(String title, String detail) {
     if (detail.contains('@')) return supportMail;
-    if (detail.startsWith('+234')) return supportWhatsApp;
-    if (detail.startsWith('0800')) return supportPhone;
+    if (title.toLowerCase().contains('whatsapp')) return supportWhatsApp;
+    if (detail.startsWith('+234')) return supportPhone;
     return null;
   }
 
