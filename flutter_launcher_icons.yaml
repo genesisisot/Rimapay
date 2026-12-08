@@ -2,8 +2,9 @@
 # Run: dart run flutter_launcher_icons
 # Requires: assets/images/AppIcon.png (1024x1024, PNG, with centered RIMA MFB logo)
 #
-# Sources are generated: the mark is centred with even padding on white
-# (AppIcon.png at 72%, AppIconForeground.png at 50% for the Android safe zone).
+# Sources are generated: the mark is cut out of its white background and
+# centred on brand green #073D25 (AppIcon.png at 76%; AppIconForeground.png is
+# transparent with the mark at 50% so it stays inside the Android safe zone).
 
 flutter_launcher_icons:
   android: true
@@ -12,10 +13,10 @@ flutter_launcher_icons:
   image_path: "assets/images/AppIcon.png"
 
   # Android adaptive icon (API 26+)
-  adaptive_icon_background: "#FFFFFF"
+  adaptive_icon_background: "#073D25"
   adaptive_icon_foreground: "assets/images/AppIconForeground.png"
   # The foreground PNG already has its own padding (mark at 50%).
-  adaptive_icon_foreground_inset: 4
+  adaptive_icon_foreground_inset: 0
 
   # Web
   web:
