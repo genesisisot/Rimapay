@@ -5,7 +5,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>RimaPay</string>
+	<string>Rima MFB</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -46,47 +46,19 @@
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
 	
-	<!-- App Transport Security -->
-	<key>NSAppTransportSecurity</key>
-	<dict>
-		<key>NSAllowsArbitraryLoads</key>
-		<false/>
-		<key>NSExceptionDomains</key>
-		<dict>
-			<key>rimapay.com</key>
-			<dict>
-				<key>NSExceptionAllowsInsecureHTTPLoads</key>
-				<false/>
-				<key>NSExceptionMinimumTLSVersion</key>
-				<string>TLSv1.2</string>
-				<key>NSIncludesSubdomains</key>
-				<true/>
-			</dict>
-		</dict>
-	</dict>
-	
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+
 	<!-- Permissions -->
 	<key>NSCameraUsageDescription</key>
-	<string>RimaPay needs camera access to scan QR codes and take photos for verification</string>
-	
+	<string>Rima MFB uses the camera to take photos for identity verification.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>RimaPay needs photo library access to select images for profile and verification</string>
-	
+	<string>Rima MFB lets you choose a photo for your profile and identity verification.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>RimaPay uses location for enhanced security and fraud prevention</string>
-	
-	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
-	<string>RimaPay uses location for enhanced security and fraud prevention</string>
-	
+	<string>Rima MFB uses your approximate location to help protect your account from fraud.</string>
 	<key>NSFaceIDUsageDescription</key>
-	<string>RimaPay uses Face ID for secure authentication and transaction verification</string>
-	
-	<key>NSMicrophoneUsageDescription</key>
-	<string>RimaPay needs microphone access for customer support calls</string>
-	
-	<key>NSContactsUsageDescription</key>
-	<string>RimaPay accesses contacts to help you send money to friends and family</string>
-	
+	<string>Rima MFB uses Face ID to sign you in and approve transactions.</string>
+
 	<!-- URL Schemes -->
 	<key>CFBundleURLTypes</key>
 	<array>
@@ -96,38 +68,6 @@
 			<key>CFBundleURLSchemes</key>
 			<array>
 				<string>rimapay</string>
-			</array>
-		</dict>
-		<dict>
-			<key>CFBundleURLName</key>
-			<string>rimapay.payment.link</string>
-			<key>CFBundleURLSchemes</key>
-			<array>
-				<string>https</string>
-			</array>
-		</dict>
-	</array>
-	
-	<!-- Background modes -->
-	<key>UIBackgroundModes</key>
-	<array>
-		<string>background-fetch</string>
-		<string>remote-notification</string>
-	</array>
-	
-	<!-- Supported document types -->
-	<key>CFBundleDocumentTypes</key>
-	<array>
-		<dict>
-			<key>CFBundleTypeName</key>
-			<string>RimaPay Payment</string>
-			<key>CFBundleTypeRole</key>
-			<string>Viewer</string>
-			<key>LSHandlerRank</key>
-			<string>Owner</string>
-			<key>LSItemContentTypes</key>
-			<array>
-				<string>com.rimapay.payment</string>
 			</array>
 		</dict>
 	</array>

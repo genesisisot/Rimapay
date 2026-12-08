@@ -99,6 +99,9 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  # iOS uses CocoaPods so the Podfile's permission_handler settings apply.
+  config:
+    enable-swift-package-manager: false
   # Runs gen-l10n over lib/l10n/*.arb (see l10n.yaml) on every build.
   generate: true
   

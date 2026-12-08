@@ -92,3 +92,71 @@ jobs:
       - name: Remove keystore
         if: always()
         run: rm -f "$RUNNER_TEMP/upload.jks"
+
+  # iOS: prod (and manual runs) build the production app and upload it to
+  # App Store Connect / TestFlight. Signing is cloud-managed through an App
+  # Store Connect API key (Admin role). Until the ASC_* secrets exist the job
+  # only does an unsigned compile check.
+  ios:
+    if: github.ref_name == 'prod' || github.event_name == 'workflow_dispatch'
+    runs-on: macos-latest
+    env:
+      HAS_ASC_KEY: ${{ secrets.ASC_KEY_P8_BASE64 != '' && secrets.ASC_KEY_ID != '' && secrets.ASC_ISSUER_ID != '' && secrets.APPLE_TEAM_ID != '' }}
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.41.2'
+          channel: stable
+          cache: true
+
+      - name: Get dependencies
+        run: flutter pub get
+
+      - name: Build iOS app (unsigned)
+        run: >
+          flutter build ios --release --no-codesign -t lib/mainProd.dart
+          --no-tree-shake-icons --obfuscate --split-debug-info=build/ios-symbols
+          --build-number=${{ github.run_number }}
+          --dart-define=CLIENT_ID=${{ secrets.RIMAPAY_CLIENT_ID }}
+          --dart-define=CLIENT_SECRET=${{ secrets.RIMAPAY_CLIENT_SECRET }}
+          --dart-define=GOOGLE_API_KEY=${{ secrets.RIMAPAY_GOOGLE_API_KEY }}
+
+      - name: Write App Store Connect API key
+        if: env.HAS_ASC_KEY == 'true'
+        run: echo "${{ secrets.ASC_KEY_P8_BASE64 }}" | base64 -d > "$RUNNER_TEMP/asc_key.p8"
+
+      - name: Archive (signed)
+        if: env.HAS_ASC_KEY == 'true'
+        run: >
+          xcodebuild archive
+          -workspace ios/Runner.xcworkspace -scheme Runner -configuration Release
+          -destination 'generic/platform=iOS'
+          -archivePath "$RUNNER_TEMP/Runner.xcarchive"
+          DEVELOPMENT_TEAM=${{ secrets.APPLE_TEAM_ID }}
+          CODE_SIGN_STYLE=Automatic
+          -allowProvisioningUpdates
+          -authenticationKeyPath "$RUNNER_TEMP/asc_key.p8"
+          -authenticationKeyID ${{ secrets.ASC_KEY_ID }}
+          -authenticationKeyIssuerID ${{ secrets.ASC_ISSUER_ID }}
+
+      - name: Upload to TestFlight
+        if: env.HAS_ASC_KEY == 'true'
+        run: |
+          plutil -replace teamID -string "${{ secrets.APPLE_TEAM_ID }}" ios/ExportOptions.plist
+          xcodebuild -exportArchive \
+            -archivePath "$RUNNER_TEMP/Runner.xcarchive" \
+            -exportOptionsPlist ios/ExportOptions.plist \
+            -exportPath "$RUNNER_TEMP/export" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$RUNNER_TEMP/asc_key.p8" \
+            -authenticationKeyID ${{ secrets.ASC_KEY_ID }} \
+            -authenticationKeyIssuerID ${{ secrets.ASC_ISSUER_ID }}
+
+      - name: Remove API key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/asc_key.p8"

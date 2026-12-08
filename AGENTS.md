@@ -66,6 +66,15 @@ dart run build_runner build --delete-conflicting-outputs
   `RIMA_UPLOAD_KEY_ALIAS`, `RIMA_UPLOAD_KEY_PASSWORD`. Google Places key:
   `--dart-define=GOOGLE_API_KEY=...` (secret `RIMAPAY_GOOGLE_API_KEY`).
 - Play package name: `ng.rimabank.rimamfb` (staging `.stag`). Never change it.
+- iOS: bundle ID `ng.rimabank.rimamfb` (same as Play; never change it), display
+  name "Rima MFB", iOS 13+, CocoaPods (Swift Package Manager disabled in
+  pubspec so the Podfile's `permission_handler` macros apply; only
+  `PERMISSION_CAMERA` is enabled). The `ios` CI job (macOS, `prod` and manual
+  runs) builds `lib/mainProd.dart`, archives with cloud-managed signing and
+  uploads to TestFlight. Secrets: `APPLE_TEAM_ID`, `ASC_KEY_ID`,
+  `ASC_ISSUER_ID`, `ASC_KEY_P8_BASE64` (App Store Connect API key, Admin role).
+  Without them the job only does an unsigned compile check. iOS can't be built
+  on Windows; use CI.
 
 ## Project Structure
 
