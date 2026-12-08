@@ -65,13 +65,24 @@ class ApiConfig {
   /// this repo is public. Build with:
   ///   --dart-define=CLIENT_ID=... --dart-define=CLIENT_SECRET=...
   /// CI reads them from the RIMAPAY_CLIENT_ID / RIMAPAY_CLIENT_SECRET repo
-  /// secrets. The defaults below are the old placeholder test client.
-  static const String clientId =
-      String.fromEnvironment('CLIENT_ID', defaultValue: 'swagger-client');
+  /// secrets. Debug builds fall back to the placeholder test client; release
+  /// builds have no fallback (see [assertReleaseCredentials]).
+  static const String clientId = String.fromEnvironment('CLIENT_ID',
+      defaultValue: bool.fromEnvironment('dart.vm.product') ? '' : 'swagger-client');
 
   /// OAuth client secret for this app (LoginRequestDto.clientSecret).
-  static const String clientSecret =
-      String.fromEnvironment('CLIENT_SECRET', defaultValue: 'swagger-client-secret');
+  static const String clientSecret = String.fromEnvironment('CLIENT_SECRET',
+      defaultValue: bool.fromEnvironment('dart.vm.product') ? '' : 'swagger-client-secret');
+
+  /// Fails fast when a release build was made without the real OAuth client,
+  /// instead of silently shipping the placeholder test client.
+  static void assertReleaseCredentials() {
+    if (const bool.fromEnvironment('dart.vm.product') && clientId.isEmpty) {
+      throw StateError(
+        'Release build is missing --dart-define=CLIENT_ID/CLIENT_SECRET.',
+      );
+    }
+  }
 
   /// Grant type used by end-user password login (GrantType enum: Confidential | Password).
   static const String grantType = 'Password';

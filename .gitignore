@@ -52,3 +52,11 @@ app.*.map.json
 
 # gen-l10n diagnostic output; regenerated on every build.
 lib/l10n/untranslated.json
+
+# Kept local, not for the public repo
+New folder (13)/
+android/build/
+rimaaa.json
+opay_business_account_userflow.*
+nul
+flutter_0*.log

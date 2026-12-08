@@ -9,6 +9,7 @@ import 'package:camera/camera.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:provider/provider.dart' as legacy_provider;
 import 'package:go_router/go_router.dart';
+import 'package:rimapay/core/config/features.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:google_places_autocomplete_text_field/google_places_autocomplete_text_field.dart';
 import 'package:geolocator/geolocator.dart';
@@ -193,7 +194,7 @@ class _PersonalAccountFlowState extends ConsumerState<PersonalAccountFlow>
     // Start each signup attempt from a clean onboarding session.
     WidgetsBinding.instance.addPostFrameCallback((_) {
       ref.read(onboardingProvider.notifier).reset();
-      if (widget.accountType == 'underbanked') {
+      if (kShowUnfinishedFeatures && widget.accountType == 'underbanked') {
         ref.read(onboardingProvider.notifier).setMockMode(true);
         ref.read(profileProvider.notifier).setMockMode(true);
       }
@@ -523,7 +524,7 @@ class _PersonalAccountFlowState extends ConsumerState<PersonalAccountFlow>
         'badge': '',
         'features': ['Micro-loans', 'Savings groups', 'Financial literacy'],
       },
-    ];
+    ].where((t) => kShowUnfinishedFeatures || t['id'] == 'personal').toList();
 
     return Column(
       key: const ValueKey('accountType'),
@@ -4077,7 +4078,7 @@ class _PersonalAccountFlowState extends ConsumerState<PersonalAccountFlow>
       return null;
     }
     return await Geolocator.getCurrentPosition(
-        desiredAccuracy: LocationAccuracy.high);
+        desiredAccuracy: LocationAccuracy.medium);
   }
 
   Future<void> _onLocateMePressed() async {

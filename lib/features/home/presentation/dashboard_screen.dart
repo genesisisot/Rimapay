@@ -20,6 +20,7 @@ import '../../../core/localization/l10n.dart';
 import '../../../core/localization/tier_labels.dart';
 import '../../../core/theme/app_theme_colors.dart';
 
+import 'package:rimapay/core/config/app_links.dart';
 /// Brand green — same value as AppColors.primary500.
 const Color brandGreen = Color(0xFF166C46);
 const Color darkGreen = Color(0xFF0E5C37);
@@ -167,17 +168,17 @@ void _showCustomerCare(BuildContext context) {
                     ),
                     const SizedBox(height: 20),
                     _careRow(context, Icons.phone_outlined, context.l10n.callUs,
-                        '0800-RIMAPAY (0800-7462729)', const Color(0xFF166C46)),
+                        '+234 916 140 4758', const Color(0xFF166C46)),
                     const SizedBox(height: 10),
                     _careRow(
                         context,
                         Icons.chat_bubble_outline,
                         context.l10n.whatsapp,
-                        '+234 800 746 2729',
+                        '+234 916 140 4758',
                         const Color(0xFF25D366)),
                     const SizedBox(height: 10),
                     _careRow(context, Icons.mail_outline, context.l10n.email,
-                        'support@rimamfb.ng', const Color(0xFF3B82F6)),
+                        'support@rimabank.ng', const Color(0xFF3B82F6)),
                     const SizedBox(height: 10),
                     Container(
                       padding: const EdgeInsets.all(12),
@@ -224,6 +225,15 @@ void _showCustomerCare(BuildContext context) {
 }
 
 Widget _careRow(BuildContext context, IconData icon, String title,
+    String detail, Color color) {
+  final uri = AppLinks.forSupport(title, detail);
+  return GestureDetector(
+    onTap: uri == null ? null : () => AppLinks.open(uri),
+    child: _careRowBody(context, icon, title, detail, color),
+  );
+}
+
+Widget _careRowBody(BuildContext context, IconData icon, String title,
     String detail, Color color) {
   return Container(
     padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),

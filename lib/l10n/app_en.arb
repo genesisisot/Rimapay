@@ -70,6 +70,8 @@
     }
   },
   "agreeToTerms": "By continuing, you agree to our Terms of Service and Privacy Policy",
+  "termsOfService": "Terms of Service",
+  "privacyPolicy": "Privacy Policy",
   "aidAndDonations": "Aid & donations",
   "airtime": "Airtime",
   "airtimeAndDataBundles": "Airtime & data bundles",
@@ -929,7 +931,7 @@
       }
     }
   },
-  "questionsContactSupportRimapayCom": "Questions? Contact support@rimapay.com",
+  "questionsContactSupportRimapayCom": "Questions? Contact support@rimabank.ng",
   "quickAccessFutureTransfers": "Quick access for future transfers",
   "quickActions": "Quick Actions",
   "quickApprovalProcess": "Quick approval process",
@@ -1619,5 +1621,8 @@
   "sessionExpiringBody": "For your security, you'll be signed out in {seconds} seconds.",
   "@sessionExpiringBody": {"placeholders": {"seconds": {"type": "int"}}},
   "staySignedIn": "Stay signed in",
-  "sessionExpired": "You were signed out after 5 minutes of inactivity."
+  "sessionExpired": "You were signed out after 5 minutes of inactivity.",
+  "occupation": "Occupation",
+  "whatWouldYouLikeToUpdate": "What would you like to update?",
+  "identityDetailsLocked": "Your name, phone number and email come from your BVN/NIN. Contact support to change them."
 }

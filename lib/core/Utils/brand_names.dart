@@ -1,8 +1,9 @@
 /// Official spellings for brands whose names reach us wrongly cased from the
 /// billers API or the statement (e.g. `GOTV`, `Gotv` → `GOtv`). UAT flagged
-/// "GOTV" as a spelling error.
+/// "GOTV" as a spelling error, and the billers feed's short name `GTV`.
 const _brandSpellings = {
   'gotv': 'GOtv',
+  'gtv': 'GOtv',
   'dstv': 'DStv',
 };
 

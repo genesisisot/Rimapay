@@ -10,6 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:provider/provider.dart';
 import 'package:go_router/go_router.dart';
+import 'package:rimapay/core/config/features.dart';
 import 'package:local_auth/local_auth.dart';
 import 'package:rimapay/Utils/Logics.dart';
 import 'package:rimapay/core/router/app_router.dart';
@@ -36,6 +37,7 @@ import '../../../../shared/widgets/rimapay_logo.dart';
 
 import '../../../../core/localization/l10n.dart';
 import '../../../../shared/widgets/app_buttons.dart';
+import 'package:rimapay/core/config/app_links.dart';
 enum AuthMode { signup, login }
 
 enum Flow { start, personal, underbanking, business, login, success }
@@ -96,37 +98,6 @@ class _AuthScreenState extends State<AuthScreen> with TickerProviderStateMixin {
   bool _isBiometricLoading = false;
   bool _biometricSupported = false;
 
-  // Mock credentials for testing
-  final Map<String, Map<String, dynamic>> _mockCredentials = {
-    '+2348012345678': {
-      'password': 'tier1pass',
-      'accountType': AccountType.tier1,
-      'tierLevel': 'tier1',
-      'bvnVerified': true,
-      'ninVerified': false,
-    },
-    '+2348023456789': {
-      'password': 'tier2pass',
-      'accountType': AccountType.tier1,
-      'tierLevel': 'tier2',
-      'bvnVerified': true,
-      'ninVerified': true,
-    },
-    '+2348045678901': {
-      'password': 'underpass',
-      'accountType': AccountType.underbanking,
-      'tierLevel': 'tier0',
-      'bvnVerified': false,
-      'ninVerified': false,
-    },
-    '+2348056789012': {
-      'password': 'bizpass',
-      'accountType': AccountType.business,
-      'tierLevel': 'tier1',
-      'bvnVerified': true,
-      'ninVerified': false,
-    },
-  };
 
   @override
   void initState() {
@@ -1061,6 +1032,7 @@ class _AuthScreenState extends State<AuthScreen> with TickerProviderStateMixin {
                             context.pushNamed("personal-account");
                           },
                         ),
+                        if (kShowUnfinishedFeatures) ...[
                         const SizedBox(height: 14),
                         _buildAccountTypeCard(
                           title: context.l10n.corporateAccount,
@@ -1081,6 +1053,7 @@ class _AuthScreenState extends State<AuthScreen> with TickerProviderStateMixin {
                             context.pushNamed("personal-account", extra: "underbanked");
                           },
                         ),
+                        ],
                       ],
                     ),
                   ),
@@ -1090,14 +1063,33 @@ class _AuthScreenState extends State<AuthScreen> with TickerProviderStateMixin {
                   // Footer
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 24),
-                    child: Text(
-                      context.l10n.agreeToTerms,
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        color: Colors.white.withOpacity(0.45),
-                        fontSize: 11,
-                        height: 1.4,
-                      ),
+                    child: Column(
+                      children: [
+                        Text(
+                          context.l10n.agreeToTerms,
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            color: Colors.white.withOpacity(0.45),
+                            fontSize: 11,
+                            height: 1.4,
+                          ),
+                        ),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            TextButton(
+                              onPressed: () => AppLinks.open(AppLinks.terms),
+                              child: Text(context.l10n.termsOfService,
+                                  style: TextStyle(color: Colors.white.withOpacity(0.8), fontSize: 12, decoration: TextDecoration.underline, decorationColor: Colors.white.withOpacity(0.8))),
+                            ),
+                            TextButton(
+                              onPressed: () => AppLinks.open(AppLinks.privacyPolicy),
+                              child: Text(context.l10n.privacyPolicy,
+                                  style: TextStyle(color: Colors.white.withOpacity(0.8), fontSize: 12, decoration: TextDecoration.underline, decorationColor: Colors.white.withOpacity(0.8))),
+                            ),
+                          ],
+                        ),
+                      ],
                     ),
                   ),
 
@@ -1674,7 +1666,6 @@ class _DeviceLinkingSheetState extends ConsumerState<_DeviceLinkingSheet> {
     setState(() {_verifyingOtp = true;_error = null;});
     try {
       final api = AuthApiService();
-      log('[device] confirmOtp token=${_sessionToken?.substring(0, 20)}...');
       final res = await api.confirmDeviceOtp(ConfirmDeviceOtpRequest(
         sessionToken: _sessionToken!,
         otpCode: otp,
@@ -2508,7 +2499,7 @@ class _LinkDeviceSheetState extends ConsumerState<_LinkDeviceSheet> {
     setState(() { _loading = true; _error = null; });
     try {
       final api = ref.read(onboardingApiServiceProvider);
-      log('[auth] verifyOtp sessionId=$_sessionId otpRef=$_otpRef code=${_otp.join()}');
+      log('[auth] verifyOtp otpRef=$_otpRef');
       final res = await api.verifyOtp(
         VerifyOnboardingOtpRequest(
           sessionId: _sessionId!,

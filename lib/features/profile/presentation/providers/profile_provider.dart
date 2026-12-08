@@ -17,6 +17,9 @@ class ProfileState {
   final DailyLimitResponse? dailyLimit;
   final DailyLimitBalanceResponse? dailyLimitBalance;
 
+  /// Saved address / PEP / income answers, used to prefill the edit screens.
+  final ProfileCompletionStatusDto? completion;
+
   const ProfileState({
     this.isLoading = false,
     this.error,
@@ -28,6 +31,7 @@ class ProfileState {
     this.mockMode = false,
     this.dailyLimit,
     this.dailyLimitBalance,
+    this.completion,
   });
 
   ProfileState copyWith({
@@ -41,6 +45,7 @@ class ProfileState {
     bool? mockMode,
     DailyLimitResponse? dailyLimit,
     DailyLimitBalanceResponse? dailyLimitBalance,
+    ProfileCompletionStatusDto? completion,
   }) {
     return ProfileState(
       isLoading: isLoading ?? this.isLoading,
@@ -54,6 +59,7 @@ class ProfileState {
       mockMode: mockMode ?? this.mockMode,
       dailyLimit: dailyLimit ?? this.dailyLimit,
       dailyLimitBalance: dailyLimitBalance ?? this.dailyLimitBalance,
+      completion: completion ?? this.completion,
     );
   }
 }
@@ -75,6 +81,7 @@ class ProfileNotifier extends StateNotifier<ProfileState> {
         isLoading: false,
         profile: profile,
         profileCreated: true,
+        completion: state.completion,
       );
       return true;
     }
@@ -90,6 +97,7 @@ class ProfileNotifier extends StateNotifier<ProfileState> {
         isLoading: false,
         profile: profile,
         profileCreated: true,
+        completion: state.completion,
       );
       return true;
     }
@@ -133,6 +141,7 @@ class ProfileNotifier extends StateNotifier<ProfileState> {
     state = state.copyWith(isLoading: false);
     if (res.isSuccess) {
       state = state.copyWith(addressCompleted: true);
+      await fetchCompletionStatus();
       return true;
     }
     state = state.copyWith(error: res.errorMessage ?? 'Failed to save address.');
@@ -145,6 +154,7 @@ class ProfileNotifier extends StateNotifier<ProfileState> {
     state = state.copyWith(isLoading: false);
     if (res.isSuccess) {
       state = state.copyWith(pepCompleted: true);
+      await fetchCompletionStatus();
       return true;
     }
     state = state.copyWith(error: res.errorMessage ?? 'Failed to save PEP declaration.');
@@ -157,6 +167,7 @@ class ProfileNotifier extends StateNotifier<ProfileState> {
     state = state.copyWith(isLoading: false);
     if (res.isSuccess) {
       state = state.copyWith(sourceOfIncomeCompleted: true);
+      await fetchCompletionStatus();
       return true;
     }
     state = state.copyWith(error: res.errorMessage ?? 'Failed to save income details.');
@@ -202,6 +213,7 @@ class ProfileNotifier extends StateNotifier<ProfileState> {
         // null = not answered yet; false = answered "No" (still complete).
         pepCompleted: status.isPepDeclared != null,
         sourceOfIncomeCompleted: status.sourceOfIncomeProvided,
+        completion: status,
       );
     }
   }

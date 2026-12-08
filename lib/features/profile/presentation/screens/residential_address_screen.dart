@@ -28,6 +28,21 @@ class _ResidentialAddressScreenState
   String _selectedState = '';
   bool _saving = false;
 
+  @override
+  void initState() {
+    super.initState();
+    // Editing from Profile: start from the saved address.
+    final saved = ref.read(profileProvider).completion;
+    if (saved != null && saved.residentialAddressProvided) {
+      _addressController.text = saved.addressLine ?? '';
+      _houseNoController.text = saved.houseNumber ?? '';
+      _areaController.text = saved.areaLandmark ?? '';
+      _selectedState = saved.state ?? '';
+      _stateController.text = _selectedState;
+      _lgaController.text = saved.lga ?? '';
+    }
+  }
+
   final List<String> _states = [
     'Abia',
     'Adamawa',

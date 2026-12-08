@@ -189,12 +189,17 @@ class _PinVerificationScreenState extends ConsumerState<PinVerificationScreen>
         _focusNodes[0].requestFocus();
       }
     } else {
-      // Non-transfer (airtime, bills, etc.) — keep mock for now
-      await Future.delayed(const Duration(milliseconds: 300));
+      // No payment endpoint behind this flow yet (fixed deposit, grants,
+      // zakat, Remita). Never show a success screen for money that did not
+      // move: fail clearly instead.
       _loadingController.stop();
       if (mounted) {
-        setState(() => _isLoading = false);
-        context.go('/success', extra: widget.transactionData);
+        setState(() {
+          _isLoading = false;
+          _pin = ['', '', '', ''];
+          _focusIndex = 0;
+          _error = 'This service is not available yet. You have not been charged.';
+        });
       }
     }
   }

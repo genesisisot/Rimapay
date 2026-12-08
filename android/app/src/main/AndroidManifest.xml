@@ -1,39 +1,30 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
     
     <!-- Internet permissions -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     
     <!-- Biometric permissions -->
-    <uses-permission android:name="android.permission.USE_FINGERPRINT" />
     <uses-permission android:name="android.permission.USE_BIOMETRIC" />
     
-    <!-- Camera and storage permissions -->
+    <!-- Camera (face check / KYC selfie) -->
     <uses-permission android:name="android.permission.CAMERA" />
-    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
-    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
     
-    <!-- Location permissions for enhanced security -->
-    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <!-- Approximate location only: used once to pre-fill the residential
+         address at sign-up. Precise location is removed even if a plugin adds it. -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" tools:node="remove" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
-    
-    <!-- Phone state for device identification -->
-    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
     
     <!-- Vibration for haptic feedback -->
     <uses-permission android:name="android.permission.VIBRATE" />
-    
-    <!-- NFC for future payment features -->
-    <uses-permission android:name="android.permission.NFC" />
     
     <application
         android:label="@string/app_name"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher"
         android:theme="@style/LaunchTheme"
-        android:exported="true"
         android:allowBackup="false"
-        android:requestLegacyExternalStorage="true"
         android:usesCleartextTraffic="false">
         
         <activity
@@ -47,13 +38,13 @@
             android:windowSoftInputMode="adjustResize">
             
             <!-- Specify that this is the main entry point -->
-            <intent-filter android:autoVerify="true">
+            <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
             
             <!-- Deep linking for RimaPay -->
-            <intent-filter android:autoVerify="true">
+            <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
@@ -69,11 +60,6 @@
                       android:host="pay.rimapay.com" />
             </intent-filter>
         </activity>
-        
-        <!-- Flutter background service -->
-        <service
-            android:name="io.flutter.plugins.firebase.messaging.FlutterFirebaseMessagingService"
-            android:exported="false" />
         
         <!-- Meta-data -->
         <meta-data
@@ -104,21 +90,12 @@
         android:name="android.hardware.location"
         android:required="false" />
         
-    <uses-feature
-        android:name="android.hardware.nfc"
-        android:required="false" />
-        
     <!-- Query for financial apps -->
     <queries>
         <intent>
             <action android:name="android.intent.action.VIEW" />
             <category android:name="android.intent.category.BROWSABLE" />
             <data android:scheme="https" />
-        </intent>
-        <intent>
-            <action android:name="android.intent.action.VIEW" />
-            <category android:name="android.intent.category.BROWSABLE" />
-            <data android:scheme="http" />
         </intent>
     </queries>
 </manifest>

@@ -9,6 +9,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:hive/hive.dart';
 import 'package:hive_flutter/hive_flutter.dart';
+import 'package:rimapay/core/config/api_config.dart';
 import 'package:rimapay/core/services/storage_service.dart';
 import 'package:timezone/data/latest.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
@@ -72,6 +73,7 @@ class MyAppConfig extends InheritedWidget {
 class AppInitializer {
   static Future<void> initialize() async {
     WidgetsFlutterBinding.ensureInitialized();
+    ApiConfig.assertReleaseCredentials();
 
     // Initialize Hive for local storage
     await Hive.initFlutter();

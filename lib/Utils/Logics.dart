@@ -1,6 +1,4 @@
 import 'package:geolocator/geolocator.dart';
-import 'package:rimapay/Services/SessionServices/SessionProvider.dart';
-import 'package:rimapay/main.dart';
 
 String addLeadingZero(String input) {
   if (input.startsWith('0') && input.length > 1) {
@@ -32,15 +30,10 @@ Future<Map<String, double>> getCurrentLocation() async {
     return Future.error('Location permissions are permanently denied, we cannot request permissions.');
   }
 
-  Position position = await Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.high);
+  Position position = await Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.medium);
 
   return {
     'lat': position.latitude,
     'lng': position.longitude,
   };
-}
-
-String? getSessionId() {
-  final sessionId = RimaPayApp.globalRef.watch(sessionProvider);
-  return sessionId;
 }

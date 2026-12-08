@@ -1,15 +1,18 @@
-name: Build APK
+name: Build
 
 on:
   push:
-    branches: [main]
+    branches: [main, dev, prod]
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
 
 jobs:
-  build-apk:
+  build:
     runs-on: ubuntu-latest
 
     steps:
@@ -32,12 +35,60 @@ jobs:
       - name: Get dependencies
         run: flutter pub get
 
-      - name: Build APK
-        run: flutter build apk --release --flavor production -t lib/mainProd.dart --no-tree-shake-icons --dart-define=CLIENT_ID=${{ secrets.RIMAPAY_CLIENT_ID }} --dart-define=CLIENT_SECRET=${{ secrets.RIMAPAY_CLIENT_SECRET }}
+      - name: Test
+        run: flutter test
 
-      - name: Upload APK
+      # dev: staging build, compile check only. No artifact is published,
+      # because artifacts on a public repo can be downloaded by any GitHub user.
+      - name: Build staging APK (compile check)
+        if: github.ref_name == 'dev'
+        run: >
+          flutter build apk --release --flavor staging -t lib/mainStaging.dart
+          --no-tree-shake-icons
+          --dart-define=CLIENT_ID=${{ secrets.RIMAPAY_CLIENT_ID }}
+          --dart-define=CLIENT_SECRET=${{ secrets.RIMAPAY_CLIENT_SECRET }}
+          --dart-define=GOOGLE_API_KEY=${{ secrets.RIMAPAY_GOOGLE_API_KEY }}
+
+      # main: production compile check, no artifact.
+      - name: Build production APK (compile check)
+        if: github.ref_name == 'main'
+        run: >
+          flutter build apk --release --flavor production -t lib/mainProd.dart
+          --no-tree-shake-icons --obfuscate --split-debug-info=build/symbols
+          --dart-define=CLIENT_ID=${{ secrets.RIMAPAY_CLIENT_ID }}
+          --dart-define=CLIENT_SECRET=${{ secrets.RIMAPAY_CLIENT_SECRET }}
+          --dart-define=GOOGLE_API_KEY=${{ secrets.RIMAPAY_GOOGLE_API_KEY }}
+
+      # prod (and manual runs): signed Play Store bundle (upload key from repo secrets).
+      - name: Decode upload keystore
+        if: github.ref_name == 'prod' || github.event_name == 'workflow_dispatch'
+        run: echo "${{ secrets.RIMA_UPLOAD_KEYSTORE_BASE64 }}" | base64 -d > "$RUNNER_TEMP/upload.jks"
+
+      - name: Build signed app bundle
+        if: github.ref_name == 'prod' || github.event_name == 'workflow_dispatch'
+        env:
+          RIMA_UPLOAD_STORE_FILE: ${{ runner.temp }}/upload.jks
+          RIMA_UPLOAD_STORE_PASSWORD: ${{ secrets.RIMA_UPLOAD_STORE_PASSWORD }}
+          RIMA_UPLOAD_KEY_ALIAS: ${{ secrets.RIMA_UPLOAD_KEY_ALIAS }}
+          RIMA_UPLOAD_KEY_PASSWORD: ${{ secrets.RIMA_UPLOAD_KEY_PASSWORD }}
+        run: >
+          flutter build appbundle --release --flavor production -t lib/mainProd.dart
+          --no-tree-shake-icons --obfuscate --split-debug-info=build/symbols
+          --build-number=${{ github.run_number }}
+          --dart-define=CLIENT_ID=${{ secrets.RIMAPAY_CLIENT_ID }}
+          --dart-define=CLIENT_SECRET=${{ secrets.RIMAPAY_CLIENT_SECRET }}
+          --dart-define=GOOGLE_API_KEY=${{ secrets.RIMAPAY_GOOGLE_API_KEY }}
+
+      - name: Upload bundle and symbols
+        if: github.ref_name == 'prod' || github.event_name == 'workflow_dispatch'
         uses: actions/upload-artifact@v4
         with:
-          name: rimapay-release-apk
-          path: build/app/outputs/flutter-apk/app-production-release.apk
-          retention-days: 30
+          name: rimapay-release-aab
+          path: |
+            build/app/outputs/bundle/productionRelease/app-production-release.aab
+            build/symbols
+          retention-days: 3
+
+      - name: Remove keystore
+        if: always()
+        run: rm -f "$RUNNER_TEMP/upload.jks"

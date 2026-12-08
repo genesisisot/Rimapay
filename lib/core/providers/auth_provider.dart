@@ -542,11 +542,17 @@ class AuthProvider extends ChangeNotifier {
 
   /// Signs out. The session is revoked on the server and the tokens wiped,
   /// unless biometric login is on (mobile only): fingerprint login works by
-  /// reusing the saved refresh token, so that session has to survive.
-  Future<void> logout() async {
-    final keepForBiometrics =
+  /// reusing the saved refresh token, so only that token survives (in the
+  /// OS keystore); the access token is always dropped.
+  ///
+  /// [wipeAll] (account deletion) also clears the refresh token and every
+  /// biometric secret, whatever the biometric setting.
+  Future<void> logout({bool wipeAll = false}) async {
+    final keepForBiometrics = !wipeAll &&
         !kIsWeb && await SecureStore.isBiometricLoginEnabled();
-    if (!keepForBiometrics) {
+    if (keepForBiometrics) {
+      await StorageService.clearAccessToken();
+    } else {
       try {
         await AuthApiService().logout().timeout(const Duration(seconds: 5));
       } catch (_) {
@@ -599,7 +605,9 @@ class AuthProvider extends ChangeNotifier {
   Future<ApiResponse<void>> deleteAccount() async {
     final res = await AuthApiService().deleteAccount();
     if (res.isSuccess) {
-      await logout();
+      await SecureStore.setBiometricLogin(false);
+      await SecureStore.setBiometricTxn(false);
+      await logout(wipeAll: true);
     }
     return res;
   }
