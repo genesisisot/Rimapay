@@ -2,12 +2,8 @@
 # Run: dart run flutter_launcher_icons
 # Requires: assets/images/AppIcon.png (1024x1024, PNG, with centered RIMA MFB logo)
 #
-# ICON CENTERING NOTE:
-# The old icon had the logo off-center. For the new icon PNG, ensure:
-#   - Canvas: 1024x1024
-#   - The gold celtic-knot + WiFi arc logo is centered on the canvas
-#   - Leave ~15% safe-zone padding on all sides (~154px each side)
-#   - Background should be transparent (the background color below is applied automatically)
+# Sources are generated: the mark is centred with even padding on white
+# (AppIcon.png at 72%, AppIconForeground.png at 50% for the Android safe zone).
 
 flutter_launcher_icons:
   android: true
@@ -16,8 +12,10 @@ flutter_launcher_icons:
   image_path: "assets/images/AppIcon.png"
 
   # Android adaptive icon (API 26+)
-  adaptive_icon_background: "#073D25"
+  adaptive_icon_background: "#FFFFFF"
   adaptive_icon_foreground: "assets/images/AppIconForeground.png"
+  # The foreground PNG already has its own padding (mark at 50%).
+  adaptive_icon_foreground_inset: 4
 
   # Web
   web:
