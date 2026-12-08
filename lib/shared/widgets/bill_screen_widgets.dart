@@ -415,19 +415,22 @@ class BillAccountCard extends StatelessWidget {
   }
 }
 
-/// Pagination dots for the account card carousel.
+/// Pagination dots for an account card carousel. Renders nothing for a single
+/// account: dots imply the card can be swiped, which is only true when the
+/// user has more than one account.
 class BillPaginationDots extends StatelessWidget {
   final int count;
   final int active;
 
   const BillPaginationDots({
     super.key,
-    this.count = 2,
+    required this.count,
     this.active = 0,
   });
 
   @override
   Widget build(BuildContext context) {
+    if (count < 2) return const SizedBox.shrink();
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: List.generate(count, (i) {

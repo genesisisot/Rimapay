@@ -364,8 +364,6 @@ class _ElectricityPurchaseScreenState
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const BillAccountCard(),
-                const SizedBox(height: 10),
-                const BillPaginationDots(count: 1, active: 0),
                 const SizedBox(height: 24),
 
                 LastTokenCard(

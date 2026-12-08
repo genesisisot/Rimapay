@@ -474,8 +474,6 @@ class _AirtimePurchaseScreenState extends ConsumerState<AirtimePurchaseScreen>
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const BillAccountCard(),
-                  const SizedBox(height: 10),
-                  const BillPaginationDots(count: 2, active: 0),
                   const SizedBox(height: 20),
                   _buildPhoneField(),
                   const SizedBox(height: 20),

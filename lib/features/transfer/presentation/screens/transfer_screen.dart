@@ -741,8 +741,6 @@ class _TransferScreenState extends ConsumerState<TransferScreen> {
       children: [
         // Balance card
         const BillAccountCard(),
-        const SizedBox(height: 6),
-        const BillPaginationDots(count: 2, active: 0),
         const SizedBox(height: 20),
 
         // Recent beneficiaries
@@ -936,8 +934,6 @@ class _TransferScreenState extends ConsumerState<TransferScreen> {
       children: [
         // Balance card
         const BillAccountCard(),
-        const SizedBox(height: 6),
-        const BillPaginationDots(count: 2, active: 0),
         const SizedBox(height: 20),
 
         // Recent beneficiaries
