@@ -67,7 +67,7 @@ dart run build_runner build --delete-conflicting-outputs
   `--dart-define=GOOGLE_API_KEY=...` (secret `RIMAPAY_GOOGLE_API_KEY`).
 - Play package name: `ng.rimabank.rimamfb` (staging `.stag`). Never change it.
 - iOS: bundle ID `ng.rimabank.rimamfb` (same as Play; never change it), display
-  name "Rima MFB", iOS 13+, CocoaPods (Swift Package Manager disabled in
+  name "Rima MFB", iOS 15+, CocoaPods (Swift Package Manager disabled in
   pubspec so the Podfile's `permission_handler` macros apply; only
   `PERMISSION_CAMERA` is enabled). The `ios` CI job (macOS, `prod` and manual
   runs) builds `lib/mainProd.dart`, archives with cloud-managed signing and

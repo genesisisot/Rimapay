@@ -56,6 +56,10 @@
 	<string>Rima MFB lets you choose a photo for your profile and identity verification.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Rima MFB uses your approximate location to help protect your account from fraud.</string>
+	<!-- Required because the location plugin links the "always" API; the app
+	     only ever requests when-in-use access. -->
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>Rima MFB only uses your approximate location while the app is open, to help protect your account from fraud.</string>
 	<key>NSFaceIDUsageDescription</key>
 	<string>Rima MFB uses Face ID to sign you in and approve transactions.</string>
 
